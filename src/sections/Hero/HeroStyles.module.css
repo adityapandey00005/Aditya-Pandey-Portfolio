@@ -1,0 +1,145 @@
+/* Container for hero section */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  height: 100dvh;
+  min-height: 500px;
+}
+
+.colorModeContainer {
+  position: relative;
+  display: inline-block; /* shrink-wrap profile picture */
+}
+
+/* Profile picture */
+.hero {
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Theme icon (top-right of profile picture) */
+.colorMode {
+  position: absolute;
+  top: -15%;       /* slightly above the profile picture */
+  right: -15%;     /* slightly to the right */
+  width: 25%;      /* relative to profile picture width */
+  height: 25%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.colorMode:hover {
+  transform: scale(1.2);
+}
+
+/* Info section below or beside hero */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.description {
+  max-width: 24ch;
+}
+
+/* Buttons */
+button {
+  background-color: var(--btn-color);
+  color: var(--btn-text-color);
+  border: none;
+  border-radius: 20px;
+  width: 126px;
+  height: 50px;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 200ms ease-in-out, transform 200ms ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Social links span */
+span {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+
+span a {
+  margin: 0;
+}
+
+span a img {
+  width: 30px;
+}
+
+/* Center links */
+a {
+  width: fit-content;
+  align-self: center;
+}
+
+/* Media queries for larger screens */
+@media (min-width: 800px) {
+  .container {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-evenly;
+    text-align: left;
+  }
+
+  .hero {
+    max-width: 350px;
+    width: 100%;
+  }
+
+  .colorMode {
+    top: -10%;
+    right: -10%;
+    width: 20%;
+    height: 20%;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero {
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .colorMode {
+    top: -8%;
+    right: -8%;
+    width: 18%;
+    height: 18%;
+  }
+}
+
+/* Small screens adjustments */
+@media (max-width: 500px) {
+  .colorMode {
+    top: -10%;
+    right: -10%;
+    width: 30%;
+    height: 30%;
+  }
+
+  .hero {
+    max-width: 150px;
+  }
+}
